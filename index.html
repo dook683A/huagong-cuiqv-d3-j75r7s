@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>化工原理 · 液液萃取 第3题 · 单级萃取完整解析</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#eef2f7;color:#17212e;font:15px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:0 12px 34px}
+a{color:#1f6fd0}
+sub,sup{font-size:.72em;line-height:0}
+
+/* ---------- hero ---------- */
+.hero{margin:0 -12px 12px;padding:18px 18px 16px;border-radius:0 0 22px 22px;color:#fff;background:linear-gradient(135deg,#1a55b0 0%,#2a7fdc 55%,#3aa6d8 100%);box-shadow:0 8px 20px rgba(26,85,176,.22)}
+.kicker{font-size:11.5px;letter-spacing:.03em;opacity:.88;margin-bottom:6px}
+.hero h1{margin:0 0 6px;font-size:21px;line-height:1.34;font-weight:800}
+.hero .sub{margin:0 0 10px;font-size:12.5px;opacity:.92}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.38);padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:700}
+
+/* ---------- toc ---------- */
+.toc{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.toc a{font-size:12px;background:#fff;border:1px solid #d5e2f0;border-radius:999px;padding:3px 10px;text-decoration:none;color:#1a5fb0;font-weight:700;box-shadow:0 1px 3px rgba(23,33,46,.05)}
+
+/* ---------- cards ---------- */
+.card,.qcard{background:#fff;border-radius:16px;padding:14px 14px 12px;margin:0 0 14px;box-shadow:0 2px 10px rgba(23,33,46,.06);border:1px solid #e3eaf3}
+.qcard{border-top:4px solid #2f7fd0}
+h2{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px;font-size:17px;line-height:1.38;font-weight:800;color:#10243d}
+h2 .no{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 5px;border-radius:8px;background:#1f6fd0;color:#fff;font-size:14px;font-weight:800;flex:none}
+h2 .ans{display:inline-block;background:#e2f6ec;color:#0d7a52;border:1px solid #9fdcbd;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:800;white-space:nowrap}
+h2 .tt{flex:0 1 auto;min-width:0}
+
+p{margin:0 0 8px}
+.lead{font-size:14px;color:#33465c}
+ul.bl{margin:0;padding:0;list-style:none}
+ul.bl li{position:relative;padding-left:15px;margin:0 0 8px;font-size:14px}
+ul.bl li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:#2f7fd0}
+ul.given{margin:0;padding:0;list-style:none}
+ul.given li{position:relative;padding-left:15px;margin:0 0 6px;font-size:14px}
+ul.given li::before{content:"▸";position:absolute;left:0;top:0;color:#2f7fd0;font-weight:800}
+
+.step{display:flex;gap:8px;margin:0 0 8px}
+.step .k{flex:none;width:22px;height:22px;border-radius:50%;background:#e7f0fb;color:#1a5fb0;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:3px}
+.step .t{flex:1;min-width:0;font-size:14.2px}
+
+.formula{margin:8px 0 10px;padding:9px 6px;background:#f3f8fe;border:1px solid #d3e3f6;border-left:4px solid #2f7fd0;border-radius:8px;text-align:center;font-size:15.5px;line-height:2.15;color:#12315a;overflow-x:auto}
+.formula.sm{font-size:14px;line-height:2}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.16;margin:0 .2em;font-size:.95em}
+.frac .num{border-bottom:1.3px solid currentColor;padding:0 .28em .07em}
+.frac .den{padding:.1em .28em 0}
+.ov{text-decoration:overline}
+
+.ok,.bad,.tip,.note{margin:9px 0 0;padding:8px 11px;border-radius:8px;font-size:13.6px;line-height:1.68}
+.ok{background:#eaf8f0;border-left:4px solid #16a36a}
+.tip{background:#fff7e2;border-left:4px solid #e8a91c}
+.bad{background:#fdeeec;border-left:4px solid #d9534f}
+.note{background:#f1f5f9;border-left:4px solid #94a3b8}
+
+.pill{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin-right:4px;vertical-align:2px}
+.pill.alt{background:#efe9fd;color:#5b32b0;border:1px solid #c9b5f3}
+.pill.core{background:#e3f0fd;color:#14539e;border:1px solid #a9cdf5}
+.optblock{margin:10px 0 0;padding:9px 11px;border:1.5px dashed #c9b5f3;border-radius:10px;background:#faf8ff;font-size:13.5px}
+
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:6px 0 4px}
+table.tbl{width:100%;border-collapse:collapse;font-size:12.8px;line-height:1.55}
+table.tbl th,table.tbl td{border:1px solid #d9e3ee;padding:5px 6px;text-align:left;vertical-align:top;word-break:break-word}
+table.tbl th{background:#eef4fb;color:#20456f;font-weight:700}
+table.tbl td.c{text-align:center}
+
+/* ---------- figure ---------- */
+.fig{margin:10px 0 4px;padding:8px 6px 6px;background:#fff;border:1px solid #dbe5f0;border-radius:12px}
+.fig svg{display:block;width:100%;height:auto}
+.cap{margin:5px 0 0;text-align:center;font-size:12px;color:#5b6b7d;line-height:1.45}
+.legend{display:flex;flex-wrap:wrap;gap:3px 10px;justify-content:center;margin:6px 0 0;font-size:11.5px;color:#4d5f73}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:3px;vertical-align:-1px}
+.legend i.ln{width:14px;height:0;border-top:2.5px solid;border-radius:0;vertical-align:3px}
+
+/* svg text styles */
+svg text{font-family:inherit}
+.g{stroke:#dbe6f2;stroke-width:.7;stroke-dasharray:2 3;fill:none}
+.ax{stroke:#334155;stroke-width:1.3;fill:none}
+.hy{stroke:#7f93a8;stroke-width:1;fill:none}
+.dome{fill:rgba(59,130,246,.08);stroke:#2563eb;stroke-width:1.7}
+.tie{stroke:#16a34a;stroke-width:2;fill:none}
+.fs{stroke:#e08a1e;stroke-width:1.6;fill:none}
+.vl{font-size:13px;font-weight:800;fill:#1e293b}
+.pl{font-size:11.5px;font-weight:800}
+.tk{font-size:8.5px;fill:#94a6b8}
+.st{font-size:8.6px;fill:#64748b}
+.al{font-size:9px;fill:#7a8ea3}
+
+/* ---------- source box (公式出处 + 原图) ---------- */
+.srcbox{margin:12px 0 0;padding:8px 9px 7px;border:1px solid #d6e3f3;border-radius:11px;background:#f8fbff}
+.srchd{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12px;color:#14539e;line-height:1.45;margin-bottom:6px}
+.srchd .fid{font-size:10.5px;font-weight:800;background:#1f6fd0;color:#fff;border-radius:5px;padding:0 5px}
+.srchd .ft{font-weight:800}
+.srcrow{display:flex;flex-wrap:wrap;gap:6px}
+.th{width:70px;flex:none;display:block;border:0;padding:0;background:none;cursor:zoom-in;text-align:left;font:inherit;color:inherit}
+.th .box{display:block;width:70px;height:92px;border-radius:7px;overflow:hidden;border:1px solid #c7d7e8;background:#e8eef6}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th .tc{display:block;margin-top:3px;font-size:10px;line-height:1.3;color:#4a5c70}
+.srchint{font-size:11px;color:#7a8b9d;margin-top:5px}
+@media (max-width:380px){
+  .th{width:64px}
+  .th .box{width:64px;height:84px}
+  .th .tc{font-size:9.6px}
+}
+
+/* ---------- lightbox ---------- */
+#lb{position:fixed;inset:0;z-index:999;display:none;flex-direction:column;background:#080e17;padding:12px 10px 16px}
+#lb.on{display:flex}
+#lb .lbtop{display:flex;justify-content:space-between;align-items:center;color:#cdd9e6;font-size:12px;margin-bottom:6px}
+#lb .lbx{background:rgba(255,255,255,.15);border:0;color:#fff;font-size:18px;width:34px;height:34px;border-radius:50%;cursor:pointer;line-height:1}
+#lb img{flex:1;min-height:0;width:100%;object-fit:contain;border-radius:6px;background:#0c1420}
+#lb .lbcap{color:#dbe6f2;font-size:12.5px;text-align:center;margin-top:8px;line-height:1.45}
+
+.foot{margin:6px 2px 0;font-size:12px;color:#5b6b7d;line-height:1.65}
+.foot p{margin:0 0 6px}
+.foot b{color:#33465c}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">化工原理（下册）· 第 4 章 液-液萃取 · 作业第 3 题</div>
+  <h1>单级萃取：100 kg 原料液，溶剂 S 要加多少？</h1>
+  <p class="sub">图解法 + 杠杆规则 · 零基础分步讲 · 每条公式都带复习站出处原图（点缩略图看整页）</p>
+  <div class="chips">
+    <span class="chip">S = 100 kg</span>
+    <span class="chip">E ≈ 130.4 kg</span>
+    <span class="chip">β ≈ 3.88</span>
+    <span class="chip">y<sub>A</sub>′ ≈ 33.3%</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#s-bu">补 · 零基础</a>
+  <a href="#q1">① 溶剂 S</a>
+  <a href="#q2">② 萃取相 E</a>
+  <a href="#q3">③ 选择性 β</a>
+  <a href="#q4">④ 萃取液 y<sub>A</sub>′</a>
+  <a href="#s-hui">汇总 · 易错</a>
+</nav>
+
+<!-- ============ 速览 ============ -->
+<section class="card" id="s-su">
+  <h2><span class="no">速</span>四个答案 &amp; 一句话思路</h2>
+  <p class="lead">一句话思路：把 F 点、S 点连起来 → 靠 k<sub>A</sub> = 1 的水平联结线找到 R、E → 用杠杆规则量长度 → 四问全出。</p>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th style="width:27%">问</th><th style="width:27%">答案</th><th>一句依据</th></tr>
+    <tr><td>(1) 溶剂 S</td><td><b>100 kg</b></td><td>杠杆式(4-2)：M 是 FS 中点</td></tr>
+    <tr><td>(2) 萃取相 E</td><td><b>≈ 130.4 kg</b><br>（R ≈ 69.6 kg）</td><td>杠杆式(4-1)：E / R = MR / ME</td></tr>
+    <tr><td>(3) 选择性系数 β</td><td><b>≈ 3.88</b></td><td>β = k<sub>A</sub> / k<sub>B</sub></td></tr>
+    <tr><td>(4) 萃取液 y<sub>A</sub>′</td><td><b>≈ 33.3%</b></td><td>y<sub>A</sub>′ = y<sub>A</sub> / (y<sub>A</sub> + y<sub>B</sub>)</td></tr>
+  </table></div>
+  <p class="note">(2)~(4) 要用到从相图上读出的 R、E 坐标（x<sub>S,R</sub> ≈ 0.125、y<sub>S,E</sub> ≈ 0.70）。读图有 ±0.5% 的抖动：E 写 128~132 kg、β 写 3.7~4.0、y<sub>A</sub>′ 写 32%~34% 都算对。</p>
+</section>
+
+<!-- ============ 补 ============ -->
+<section class="card" id="s-bu">
+  <h2><span class="no">补</span>零基础补课：5 分钟看懂这道题在干嘛</h2>
+  <ul class="bl">
+    <li><b>萃取在干嘛：</b>原料液 F 是「A 溶在 B 里」。加一种「跟 B 合不来、却特别能溶 A」的溶剂 S → 搅一搅 → 静置 → 自动分两层：上层 S 多，顺带把 A 带上去，叫<b>萃取相 E</b>；下层 B 多、A 变少，叫<b>萃余相 R</b>。<b>单级萃取</b> = 只混合一次、只分层一次。</li>
+    <li><b>三角形相图怎么读：</b>三个顶点是纯物质——顶 A、左下 B、右下 S。本题是直角三角形：<b>左边竖轴读 A 的含量</b>（越往上 A 越多），<b>底边读 S 的含量</b>（越往右 S 越多）；B 不用读，B% = 100% − A% − S%。三角形里任意一点 = 三组分的混合液。</li>
+    <li><b>穹顶（溶解度曲线）：</b>穹顶<b>里面</b> = 两相区（能分层，萃取只能发生在里面）；穹顶<b>外面</b> = 单相区（混成一团，不分层）。左半支 = 萃余相 R 可能的位置，右半支 = 萃取相 E 可能的位置。</li>
+    <li><b>分配系数 k<sub>A</sub>：</b>平衡时 k<sub>A</sub> = y<sub>A</sub> / x<sub>A</sub>（萃取相里 A 的浓度 ÷ 萃余相里 A 的浓度）。<b>本题 k<sub>A</sub> = 1 → y<sub>A</sub> = x<sub>A</sub> → R、E 的连线（联结线）是水平的。</b>这是全题最关键的钥匙。</li>
+    <li><b>杠杆规则（跷跷板）：</b>混合后的和点 M 一定在 F–S 连线上；<b>两边质量 × 各自到 M 的距离 相等</b>：F × MF = S × MS，E × ME = R × MR。</li>
+    <li><b>脱溶剂：</b>E 里混着大量 S，把 S 蒸掉剩下的 A+B 溶液才叫<b>萃取液 E′</b>；同理 R 脱 S 得<b>萃余液 R′</b>。题目第 (4) 问的 y<sub>A</sub>′ 是 E′ 里 A 的浓度。</li>
+  </ul>
+  <figure class="fig">
+    <svg viewBox="0 0 360 128" role="img" aria-label="单级萃取流程"><defs><marker id="arw" markerWidth="7" markerHeight="7" refX="5.4" refY="3.2" orient="auto"><path d="M0,0 L6.4,3.2 L0,6.4 z" fill="#8b98a8"/></marker></defs><rect x="2" y="4" width="108" height="46" rx="9" fill="#fff6e5" stroke="#e0a03a" stroke-width="1.2"/><text x="56" y="23" text-anchor="middle" font-size="10" font-weight="800" fill="#8a5300">F 原料液 100 kg</text><text x="56" y="39" text-anchor="middle" font-size="8.6" fill="#9a6a1f">A 20% · B 80%</text><rect x="2" y="64" width="108" height="46" rx="9" fill="#eaf5ff" stroke="#4a9be0" stroke-width="1.2"/><text x="56" y="83" text-anchor="middle" font-size="10" font-weight="800" fill="#14539e">S 纯溶剂</text><text x="56" y="99" text-anchor="middle" font-size="8.6" fill="#356a9c">S 100%，不含 A、B</text><rect x="140" y="30" width="96" height="50" rx="9" fill="#f2edfd" stroke="#8b6ad8" stroke-width="1.2"/><text x="188" y="48" text-anchor="middle" font-size="9.8" font-weight="800" fill="#5b32b0">M 混合液 200 kg</text><text x="188" y="63" text-anchor="middle" font-size="8.4" fill="#6b4aa8">A 10% · B 40%</text><text x="188" y="76" text-anchor="middle" font-size="8.4" fill="#6b4aa8">S 50%</text><rect x="258" y="2" width="100" height="50" rx="9" fill="#e9faf1" stroke="#2ba26f" stroke-width="1.2"/><text x="308" y="19" text-anchor="middle" font-size="9.6" font-weight="800" fill="#0d7a52">E 萃取相（上层）</text><text x="308" y="33" text-anchor="middle" font-size="8.3" fill="#1f7a5a">A 10% · B 20%</text><text x="308" y="45" text-anchor="middle" font-size="8.3" fill="#1f7a5a">S 70%</text><rect x="258" y="70" width="100" height="50" rx="9" fill="#eaf3fb" stroke="#2f7fd0" stroke-width="1.2"/><text x="308" y="87" text-anchor="middle" font-size="9.6" font-weight="800" fill="#14539e">R 萃余相（下层）</text><text x="308" y="101" text-anchor="middle" font-size="8.3" fill="#2b5f96">A 10% · B 77.5%</text><text x="308" y="113" text-anchor="middle" font-size="8.3" fill="#2b5f96">S 12.5%</text><path d="M110,27 L135,49" fill="none" stroke="#8b98a8" stroke-width="1.3" marker-end="url(#arw)"/><path d="M110,87 L135,62" fill="none" stroke="#8b98a8" stroke-width="1.3" marker-end="url(#arw)"/><path d="M236,55 H244 M244,27 V95" fill="none" stroke="#8b98a8" stroke-width="1.3"/><path d="M244,27 H252" fill="none" stroke="#8b98a8" stroke-width="1.3" marker-end="url(#arw)"/><path d="M244,95 H252" fill="none" stroke="#8b98a8" stroke-width="1.3" marker-end="url(#arw)"/><text x="248" y="122" text-anchor="middle" font-size="8.2" fill="#7a8b9d">静置分层</text></svg>
+    <figcaption class="cap">图 0 · 单级萃取「一句话流程」：F + S → 混合成 M → 静置分层 → 上层 E / 下层 R</figcaption>
+  </figure>
+</section>
+
+<!-- ============ 题 ============ -->
+<section class="card" id="s-ti">
+  <h2><span class="no">题</span>原题 · 已知条件</h2>
+  <ul class="given">
+    <li><b>原料液 F = 100 kg</b>：溶质 A 20%（20 kg），稀释剂 B 80%（80 kg）</li>
+    <li><b>萃取剂：纯溶剂 S</b>（不含 A，也不含 B）</li>
+    <li><b>操作：单级萃取</b>（混合一次 → 分层一次）</li>
+    <li><b>要求：萃余相中 x<sub>A</sub> = 10%</b></li>
+    <li><b>分配系数 k<sub>A</sub> = 1</b>（在操作范围内）</li>
+    <li><b>相图</b>：见下方图 1（按原题截图重绘）</li>
+    <li><b>求</b>：(1) 需溶剂 S 多少 kg；(2) 萃取相 E 多少 kg；(3) 选择性系数 β；(4) 萃取液中 A 的浓度 y<sub>A</sub>′</li>
+  </ul>
+  <p class="note">题目里所有百分数都是<b>质量百分数</b> → 全程直接用 kg 算，不需要换算成摩尔。</p>
+</section>
+
+<!-- ============ 基 ============ -->
+<section class="card" id="s-ji">
+  <h2><span class="no">基</span>读图：先把相图读成 3 个点</h2>
+  <p class="lead">这是图解法题——计算只有加减乘除，真正的工作量在「读图」。先把要用的 3 个点读出来：</p>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th style="width:10%">点</th><th style="width:44%">在哪找</th><th>读出的组成（质量分数）</th></tr>
+    <tr><td class="c"><b>F</b></td><td>左轴 A = 20% 处（原料不含 S，落在 AB 边上）</td><td>x<sub>A</sub>=0.20；x<sub>B</sub>=0.80；x<sub>S</sub>=0</td></tr>
+    <tr><td class="c"><b>R</b></td><td>溶解度曲线<b>左支</b>上 A = 10% 的点（题给 x<sub>A</sub>=0.10）</td><td>x<sub>A</sub>=0.10；x<sub>S</sub>≈0.125；x<sub>B</sub>≈0.775</td></tr>
+    <tr><td class="c"><b>E</b></td><td>过 R 的<b>水平线</b>与<b>右支</b>的交点（k<sub>A</sub>=1 ⇒ y<sub>A</sub>=0.10）</td><td>y<sub>A</sub>=0.10；y<sub>S</sub>≈0.70；y<sub>B</sub>≈0.20</td></tr>
+  </table></div>
+  <div class="formula sm">
+    x<sub>B</sub> = 1 − x<sub>A</sub> − x<sub>S</sub> = 1 − 0.10 − 0.125 = 0.775<br>
+    y<sub>B</sub> = 1 − y<sub>A</sub> − y<sub>S</sub> = 1 − 0.10 − 0.70 = 0.20
+  </div>
+  <ul class="bl">
+    <li><b>谁是 R、谁是 E：</b>R 是 B 多的那层（靠 B 角 → 左支）；E 是 S 多的那层（靠 S 角 → 右支）。</li>
+    <li><b>读图能差多少：</b>x<sub>S,R</sub> 读 0.12~0.135、y<sub>S,E</sub> 读 0.695~0.705 都合理；本页统一取 x<sub>S,R</sub> = 0.125、y<sub>S,E</sub> = 0.70（把原图按网格线标定之后量出来的值）。</li>
+  </ul>
+  <figure class="fig">
+    <svg viewBox="0 0 360 388" role="img" aria-label="三元相图 图解法"><line class="g" x1="44.0" y1="310.0" x2="314.0" y2="310.0"/><line class="g" x1="74.0" y1="340.0" x2="74.0" y2="70.0"/><line class="g" x1="44.0" y1="280.0" x2="284.0" y2="280.0"/><line class="g" x1="104.0" y1="340.0" x2="104.0" y2="100.0"/><line class="g" x1="44.0" y1="250.0" x2="254.0" y2="250.0"/><line class="g" x1="134.0" y1="340.0" x2="134.0" y2="130.0"/><line class="g" x1="44.0" y1="220.0" x2="224.0" y2="220.0"/><line class="g" x1="164.0" y1="340.0" x2="164.0" y2="160.0"/><line class="g" x1="44.0" y1="190.0" x2="194.0" y2="190.0"/><line class="g" x1="194.0" y1="340.0" x2="194.0" y2="190.0"/><line class="g" x1="44.0" y1="160.0" x2="164.0" y2="160.0"/><line class="g" x1="224.0" y1="340.0" x2="224.0" y2="220.0"/><line class="g" x1="44.0" y1="130.0" x2="134.0" y2="130.0"/><line class="g" x1="254.0" y1="340.0" x2="254.0" y2="250.0"/><line class="g" x1="44.0" y1="100.0" x2="104.0" y2="100.0"/><line class="g" x1="284.0" y1="340.0" x2="284.0" y2="280.0"/><line class="g" x1="44.0" y1="70.0" x2="74.0" y2="70.0"/><line class="g" x1="314.0" y1="340.0" x2="314.0" y2="310.0"/><line class="ax" x1="44.0" y1="40.0" x2="44.0" y2="340.0"/><line class="ax" x1="44.0" y1="340.0" x2="344.0" y2="340.0"/><line class="hy" x1="44.0" y1="40.0" x2="344.0" y2="340.0"/><text class="tk" x="41.0" y="283.0" text-anchor="end">20</text><text class="tk" x="104.0" y="352.0" text-anchor="middle">20</text><text class="tk" x="41.0" y="223.0" text-anchor="end">40</text><text class="tk" x="164.0" y="352.0" text-anchor="middle">40</text><text class="tk" x="41.0" y="163.0" text-anchor="end">60</text><text class="tk" x="224.0" y="352.0" text-anchor="middle">60</text><text class="tk" x="41.0" y="103.0" text-anchor="end">80</text><text class="tk" x="284.0" y="352.0" text-anchor="middle">80</text><text class="vl" x="38.0" y="46.0" text-anchor="end">A</text><text class="vl" x="38.0" y="356.0" text-anchor="end">B</text><text class="vl" x="352.0" y="356.0" text-anchor="middle">S</text><text class="al" x="14" y="190" transform="rotate(-90 14 190)" text-anchor="middle">A 的质量分数 →</text><text class="al" x="190" y="377" text-anchor="middle">S 的质量分数 →</text><path class="dome" d="M80.6,340.0 C80.6,338.5 80.9,334.0 80.9,331.0 C81.0,328.0 80.9,325.0 80.9,322.0 C81.0,319.0 81.1,316.0 81.2,313.0 C81.3,310.0 81.3,306.5 81.5,304.0 C81.7,301.5 82.2,300.0 82.4,298.0 C82.7,296.0 82.8,294.0 83.0,292.0 C83.2,290.0 83.7,288.0 83.9,286.0 C84.2,284.0 84.2,282.0 84.5,280.0 C84.8,278.0 85.1,276.0 85.4,274.0 C85.7,272.0 86.0,269.5 86.3,268.0 C86.6,266.5 86.8,266.2 87.2,265.0 C87.6,263.8 88.0,262.0 88.4,260.5 C88.8,259.0 88.9,258.2 89.6,256.0 C90.3,253.8 91.6,249.5 92.6,247.0 C93.5,244.5 94.5,242.5 95.3,241.0 C96.2,239.5 96.9,239.0 97.7,238.0 C98.5,237.0 99.2,236.0 100.1,235.0 C101.0,234.0 101.7,233.0 103.1,232.0 C104.5,231.0 106.8,230.0 108.5,229.0 C110.2,228.0 111.4,226.9 113.0,226.0 C114.6,225.1 116.3,224.3 118.1,223.6 C119.8,222.9 121.2,222.4 123.5,221.8 C125.8,221.2 128.9,220.1 132.2,220.3 C135.4,220.5 139.4,222.1 143.0,223.0 C146.6,223.9 150.7,225.0 153.5,226.0 C156.3,227.0 157.9,228.0 160.1,229.0 C162.4,230.0 164.6,231.0 167.0,232.0 C169.4,233.0 172.4,234.0 174.5,235.0 C176.6,236.0 178.0,237.0 179.6,238.0 C181.3,239.0 182.9,240.0 184.4,241.0 C185.9,242.0 187.4,243.0 188.6,244.0 C189.9,245.0 190.8,246.0 191.9,247.0 C193.0,248.0 194.0,249.0 195.2,250.0 C196.4,251.0 198.0,252.0 199.1,253.0 C200.3,254.0 201.1,255.0 202.1,256.0 C203.2,257.0 204.3,258.0 205.4,259.0 C206.5,260.0 207.6,261.0 208.7,262.0 C209.8,263.0 210.7,264.0 211.7,265.0 C212.7,266.0 213.7,267.0 214.7,268.0 C215.7,269.0 216.6,270.0 217.7,271.0 C218.8,272.0 219.8,273.0 221.0,274.0 C222.2,275.0 223.4,276.0 224.6,277.0 C225.9,278.0 227.2,278.5 228.5,280.0 C229.8,281.5 230.6,284.0 232.1,286.0 C233.7,288.0 236.4,290.5 237.8,292.0 C239.1,293.5 239.3,294.0 240.2,295.0 C241.1,296.0 242.3,297.0 243.2,298.0 C244.1,299.0 244.8,300.0 245.6,301.0 C246.5,302.0 247.4,303.0 248.3,304.0 C249.2,305.0 250.2,306.0 251.0,307.0 C251.8,308.0 252.1,308.5 253.4,310.0 C254.6,311.5 257.2,314.5 258.5,316.0 C259.8,317.5 259.3,317.0 260.9,319.0 C262.4,321.0 266.2,326.0 267.8,328.0 C269.3,330.0 269.4,330.0 270.2,331.0 C271.0,332.0 271.6,332.5 272.6,334.0 C273.6,335.5 275.6,339.0 276.2,340.0"/><line class="fs" x1="44.0" y1="280.0" x2="344.0" y2="340.0"/><line class="tie" x1="81.5" y1="310.0" x2="253.4" y2="310.0"/><text class="st" x="120" y="281" fill="#b45309">FS 线</text><text class="st" x="300" y="301" text-anchor="middle" fill="#15803d">水平联结线</text><circle cx="44.0" cy="280.0" r="4" fill="#e08a1e" stroke="#fff" stroke-width="1.3"/><text class="pl" x="38.0" y="273.0" text-anchor="end" fill="#b45309">F</text><circle cx="344.0" cy="340.0" r="4" fill="#e08a1e" stroke="#fff" stroke-width="1.3"/><circle cx="194.0" cy="310.0" r="4.2" fill="#7c3aed" stroke="#fff" stroke-width="1.3"/><text class="pl" x="194.0" y="300.0" text-anchor="middle" fill="#6d28d9">M</text><circle cx="81.5" cy="310.0" r="4.2" fill="#0284c7" stroke="#fff" stroke-width="1.3"/><text class="pl" x="71.5" y="328.0" text-anchor="middle" fill="#0369a1">R</text><circle cx="253.4" cy="310.0" r="4.2" fill="#16a34a" stroke="#fff" stroke-width="1.3"/><text class="pl" x="253.4" y="299.0" text-anchor="middle" fill="#15803d">E</text></svg>
+    <figcaption class="cap">图 1 · 本题三元相图与图解法（按原题截图重绘）</figcaption>
+    <div class="legend">
+      <span><i style="background:#e08a1e"></i>F 原料液（A 20%）</span>
+      <span><i style="background:#e08a1e"></i>S 纯溶剂（右下角）</span>
+      <span><i style="background:#7c3aed"></i>M 和点</span>
+      <span><i style="background:#0284c7"></i>R 萃余相</span>
+      <span><i style="background:#16a34a"></i>E 萃取相</span>
+      <span><i class="ln" style="border-color:#2563eb"></i>溶解度曲线</span>
+      <span><i class="ln" style="border-color:#16a34a"></i>水平联结线（A = 10%）</span>
+      <span><i class="ln" style="border-color:#e08a1e"></i>FS 线</span>
+    </div>
+  </figure>
+</section>
+
+<!-- ============ 分问 1 ============ -->
+<section class="qcard" id="q1">
+  <h2><span class="no">1</span>需溶剂用量 S 多少 kg<span class="ans">S = 100 kg</span></h2>
+  <div class="step"><span class="k">1</span><div class="t"><b>定 F 点。</b>原料液不含 S（S = 0），所以 F 一定在 AB 边上（左边竖轴）：找 A = 20% 的位置 → F 点。</div></div>
+  <div class="step"><span class="k">2</span><div class="t"><b>连 FS。</b>加入纯 S 后，混合液的总组成 M 一定落在 F 与 S 的连线上（杠杆规则 式 4-2）。</div></div>
+  <div class="step"><span class="k">3</span><div class="t"><b>定 R 点。</b>题给萃余相 x<sub>A</sub> = 10% → 在溶解度曲线左支找到 A = 10% 的那个点，就是 R。</div></div>
+  <div class="step"><span class="k">4</span><div class="t"><b>用 k<sub>A</sub> = 1 定 E 点。</b>k<sub>A</sub> = y<sub>A</sub> / x<sub>A</sub> = 1 ⇒ y<sub>A</sub> = x<sub>A</sub> = 0.10：从 R 出发画一条水平线（A 都是 10%），交右支于 E。</div></div>
+  <div class="step"><span class="k">5</span><div class="t"><b>连 RE，交 FS 于 M。</b>RE 就是本题的联结线，交点 M 是和点。</div></div>
+  <div class="step"><span class="k">6</span><div class="t"><b>读图：M 恰好落在 FS 的中点 → <span class="ov">MF</span> = <span class="ov">MS</span>。</b>原题答案就是量得 <span class="ov">MF</span> = <span class="ov">MS</span> = 36 mm。</div></div>
+  <div class="step"><span class="k">7</span><div class="t"><b>套杠杆规则 式(4-2)：</b>「离谁近，谁就多」。</div></div>
+  <div class="formula">
+    <span class="frac"><span class="num">S</span><span class="den">F</span></span> = <span class="frac"><span class="num ov">MF</span><span class="den ov">MS</span></span>
+    <br>S = F × <span class="frac"><span class="num ov">MF</span><span class="den ov">MS</span></span> = 100 × <span class="frac"><span class="num">36</span><span class="den">36</span></span> = 100 kg
+  </div>
+  <div class="ok"><b>✓ 用 A 衡算复核（不用量图，直接得精确解）：</b><br>
+  ① A 的总量 = 100 × 0.20 = 20 kg（只来自 F）<br>
+  ② 分层后 A 全在 R 和 E 里，两相的 A 浓度都是 0.10 → 0.10(E + R) = 20 → E + R = 200 kg<br>
+  ③ 总质量 F + S = E + R → 100 + S = 200 → <b>S = 100 kg</b> ✓</div>
+  <div class="tip"><b>为什么 M 一定在 FS 的中点？</b>M 的总质量 200 kg 里有 100 kg 是 S → S 占 50%；而 F 的 S 含量是 0、纯 S 是 100%，从 0 走到 100% 恰好一半 → M 就在 FS 中点，<span class="ov">MF</span> = <span class="ov">MS</span>。</div>
+
+  <div class="srcbox">
+    <div class="srchd"><span class="fid">ext-f2</span><span class="ft">单级总衡算与杠杆规则 · 式(4-1)(4-2)</span></div>
+    <div class="srcrow">
+      <button type="button" class="th" data-img="IMG_9663" data-cap="教材 p.230 · 图4-9 杠杆规则的应用；式(4-1) E/R = MR/ME；式(4-2) MF/MS = S/F">
+        <span class="box"><img src="assets/thumbs/book/IMG_9663.webp" data-full="assets/book/IMG_9663.webp" data-k="IMG_9663" alt="教材 p.230 杠杆规则"></span>
+        <span class="tc">教材 p.230<br>式(4-1)(4-2)</span>
+      </button>
+      <button type="button" class="th" data-img="p82" data-cap="课件 P82 · 单级萃取图解法步骤：定 F → 连 FS → 定 R → 定 E → 连 RE 交 FS 得 M">
+        <span class="box"><img src="assets/thumbs/pdf/p82.webp" data-full="assets/pdf/p82.webp" data-k="p82" alt="课件 P82 图解法"></span>
+        <span class="tc">课件 P82<br>图解法步骤</span>
+      </button>
+      <button type="button" class="th" data-img="p83" data-cap="课件 P83 · 杠杆规则解析法：和点 M、差点；S/F = FM/SM">
+        <span class="box"><img src="assets/thumbs/pdf/p83.webp" data-full="assets/pdf/p83.webp" data-k="p83" alt="课件 P83 杠杆解析法"></span>
+        <span class="tc">课件 P83<br>杠杆解析法</span>
+      </button>
+    </div>
+    <div class="srchint">👆 点缩略图看整页原图（可双指放大）</div>
+  </div>
+</section>
+
+<!-- ============ 分问 2 ============ -->
+<section class="qcard" id="q2">
+  <h2><span class="no">2</span>萃取相 E 多少 kg<span class="ans">E ≈ 130.4 kg</span></h2>
+  <div class="step"><span class="k">1</span><div class="t"><b>M 的总质量与组成。</b>M = F + S = 100 + 100 = 200 kg；三组分各算各：<br>
+    A：20 / 200 = 0.10<br>B：80 / 200 = 0.40<br>S：100 / 200 = 0.50</div></div>
+  <div class="step"><span class="k">2</span><div class="t"><b>以 M 为支点，用杠杆规则 式(4-1)：</b></div></div>
+  <div class="formula"><span class="frac"><span class="num">E</span><span class="den">R</span></span> = <span class="frac"><span class="num ov">MR</span><span class="den ov">ME</span></span>，&nbsp; 且 E + R = 200 kg<br>⇒&nbsp; E = 200 × <span class="frac"><span class="num ov">MR</span><span class="den ov">RE</span></span></div>
+  <div class="step"><span class="k">3</span><div class="t"><b>把线段换成 S 的读数差。</b>R、M、E 都在同一条水平线 A = 10% 上，所以线段之比 = 它们在底轴上 S 读数之差之比：<br>
+    <span class="ov">MR</span> = 0.50 − 0.125 = 0.375<br><span class="ov">ME</span> = 0.70 − 0.50 = 0.20<br><span class="ov">RE</span> = 0.70 − 0.125 = 0.575</div></div>
+  <div class="step"><span class="k">4</span><div class="t"><b>算出来：</b></div></div>
+  <div class="formula">E = 200 × <span class="frac"><span class="num">0.375</span><span class="den">0.575</span></span> = 130.4 kg<br>R = 200 − 130.4 = 69.6 kg</div>
+
+  <div class="ok"><b>✓ 三组分核验（进 = 出）</b>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th style="width:12%;white-space:nowrap">组分</th><th style="width:20%">进（F + S）</th><th>出（E + R）</th></tr>
+      <tr><td class="c">A</td><td>20 kg</td><td>0.10×130.4 + 0.10×69.6 = 13.04 + 6.96 = 20.0 ✓</td></tr>
+      <tr><td class="c">B</td><td>80 kg</td><td>0.20×130.4 + 0.775×69.6 = 26.09 + 53.94 = 80.0 ✓</td></tr>
+      <tr><td class="c">S</td><td>100 kg</td><td>0.70×130.4 + 0.125×69.6 = 91.3 + 8.7 = 100.0 ✓</td></tr>
+    </table></div>
+  </div>
+
+  <div class="optblock"><span class="pill alt">同一道题的第二条路</span><b>解析法（读出了组成就不用再量图）</b><br>
+   A 衡算：0.10E + 0.10R = 20 ⇒ E + R = 200<br>
+   B 衡算：0.20E + 0.775R = 80<br>
+   把 R = 200 − E 代入：0.20E + 0.775(200 − E) = 80 → 0.575E = 75 → <b>E = 130.4 kg</b><br>
+   （对应站内 ext-f3：F x<sub>F</sub> = E y<sub>A</sub> + R x<sub>A</sub>，F(1 − x<sub>F</sub>) = E y<sub>B</sub> + R x<sub>B</sub>，最后 S = E + R − F）</div>
+
+  <div class="tip"><b>杠杆别用反：</b>求 E 用的是「对面那一段」<span class="ov">MR</span>（0.375），不是 <span class="ov">ME</span>（0.20）。记法：<b>E × ME = R × MR</b>（质量 × 它到 M 的距离，两边相等）。E 离 M 近（0.20）→ E 的量多（130.4 kg）。</div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 360 122" role="img" aria-label="杠杆读数尺"><text class="st" x="10" y="14">把 A = 10% 的水平线当尺子（读数 = S 的质量分数）</text><line x1="24" y1="50" x2="344" y2="50" stroke="#94a3b8" stroke-width="1.2"/><line x1="30.0" y1="50" x2="30.0" y2="55" stroke="#c3d0de" stroke-width="1"/><line x1="76.2" y1="50" x2="76.2" y2="55" stroke="#c3d0de" stroke-width="1"/><line x1="122.3" y1="50" x2="122.3" y2="55" stroke="#c3d0de" stroke-width="1"/><line x1="168.5" y1="50" x2="168.5" y2="55" stroke="#c3d0de" stroke-width="1"/><line x1="214.6" y1="50" x2="214.6" y2="55" stroke="#c3d0de" stroke-width="1"/><line x1="260.8" y1="50" x2="260.8" y2="55" stroke="#c3d0de" stroke-width="1"/><line x1="306.9" y1="50" x2="306.9" y2="55" stroke="#c3d0de" stroke-width="1"/><text x="4" y="39" text-anchor="start" font-size="10" font-weight="800" fill="#0369a1">R 12.5%</text><text x="214.6" y="39" text-anchor="middle" font-size="10" font-weight="800" fill="#6d28d9">M 50%</text><text x="306.0" y="39" text-anchor="middle" font-size="10" font-weight="800" fill="#15803d">E 70%</text><circle cx="41.5" cy="50" r="4.4" fill="#0284c7" stroke="#fff" stroke-width="1.2"/><circle cx="214.6" cy="50" r="4.4" fill="#7c3aed" stroke="#fff" stroke-width="1.2"/><circle cx="306.0" cy="50" r="4.4" fill="#16a34a" stroke="#fff" stroke-width="1.2"/><path d="M41.5,63 V71 H214.6 V63" fill="none" stroke="#0284c7" stroke-width="1.2"/><text x="128.1" y="86" text-anchor="middle" font-size="9.6" fill="#0369a1">MR = 0.50 − 0.125 = 0.375</text><path d="M214.6,63 V71 H306.0 V63" fill="none" stroke="#16a34a" stroke-width="1.2"/><text x="260.3" y="86" text-anchor="middle" font-size="9.6" fill="#15803d">ME = 0.70 − 0.50 = 0.20</text><text x="180" y="112" text-anchor="middle" font-size="11" font-weight="800" fill="#12315a">E = 200 × 0.375 ÷ 0.575 = 130.4 kg</text></svg>
+    <figcaption class="cap">图 2 · 把 A = 10% 的水平线当尺子：MR = 0.375，ME = 0.20，RE = 0.575（单位：S 的质量分数）</figcaption>
+  </figure>
+
+  <div class="srcbox">
+    <div class="srchd"><span class="fid">ext-f2</span><span class="ft">单级总衡算与杠杆规则 · 式(4-1)(4-2)</span></div>
+    <div class="srcrow">
+      <button type="button" class="th" data-img="IMG_9663" data-cap="教材 p.230 · 式(4-1) E/R = MR/ME；点 R、E 代表两液相组成的坐标，式中的 R、E 代表质量或质量流量">
+        <span class="box"><img src="assets/thumbs/book/IMG_9663.webp" data-full="assets/book/IMG_9663.webp" data-k="IMG_9663" alt="教材 p.230 式4-1"></span>
+        <span class="tc">教材 p.230<br>式(4-1)</span>
+      </button>
+      <button type="button" class="th" data-img="p82" data-cap="课件 P82 · 单级萃取图解法：由 R 点利用辅助曲线求出 E 点，则 RE 与 FS 线的交点 M 即混合液的组成点">
+        <span class="box"><img src="assets/thumbs/pdf/p82.webp" data-full="assets/pdf/p82.webp" data-k="p82" alt="课件 P82"></span>
+        <span class="tc">课件 P82<br>图解法</span>
+      </button>
+      <button type="button" class="th" data-img="p83" data-cap="课件 P83 · 解析法：和点 M、差点 M_R / M_E；M = F + S；S/F = FM/SM">
+        <span class="box"><img src="assets/thumbs/pdf/p83.webp" data-full="assets/pdf/p83.webp" data-k="p83" alt="课件 P83"></span>
+        <span class="tc">课件 P83<br>和点 · 差点</span>
+      </button>
+    </div>
+  </div>
+  <div class="srcbox">
+    <div class="srchd"><span class="fid">ext-f3</span><span class="ft">单级萃取解析法（A、B 两组分联立）</span></div>
+    <div class="srcrow">
+      <button type="button" class="th" data-img="p84" data-cap="课件 P84 · 单级萃取例题：F=1000 kg，x_A=0.30 → 求 E、R、S 与 β">
+        <span class="box"><img src="assets/thumbs/pdf/p84.webp" data-full="assets/pdf/p84.webp" data-k="p84" alt="课件 P84 例题"></span>
+        <span class="tc">课件 P84<br>解析法例题</span>
+      </button>
+      <button type="button" class="th" data-img="IMG_9663" data-cap="教材 p.230 · 杠杆规则（解析法的依据）">
+        <span class="box"><img src="assets/thumbs/book/IMG_9663.webp" data-full="assets/book/IMG_9663.webp" data-k="IMG_9663" alt="教材 p.230"></span>
+        <span class="tc">教材 p.230<br>杠杆规则</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 分问 3 ============ -->
+<section class="qcard" id="q3">
+  <h2><span class="no">3</span>选择性系数 β<span class="ans">β ≈ 3.88</span></h2>
+  <div class="step"><span class="k">1</span><div class="t"><b>看定义 式(4-4)：</b>β 比的是「萃取相中 A、B 的浓度之比」÷「萃余相中 A、B 的浓度之比」。用分配系数写出来，就是 式(4-4b)——两个分配系数之比。</div></div>
+  <div class="formula">β = <span class="frac"><span class="num">k<sub>A</sub></span><span class="den">k<sub>B</sub></span></span>　（式 4-4b）</div>
+  <div class="step"><span class="k">2</span><div class="t"><b>算 k<sub>A</sub>：</b>k<sub>A</sub> = y<sub>A</sub> / x<sub>A</sub> = 0.10 / 0.10 = 1（题目直接给了）</div></div>
+  <div class="step"><span class="k">3</span><div class="t"><b>算 k<sub>B</sub>：</b>k<sub>B</sub> = y<sub>B</sub> / x<sub>B</sub> = 0.20 / 0.775 = 0.258</div></div>
+  <div class="step"><span class="k">4</span><div class="t"><b>算 β：</b>也可以一步到位（式 4-4a）：β = k<sub>A</sub> × x<sub>B</sub> / y<sub>B</sub> = 1 × 0.775 / 0.20 = 3.88。</div></div>
+  <div class="formula">
+    k<sub>A</sub> = <span class="frac"><span class="num">0.10</span><span class="den">0.10</span></span> = 1　　
+    k<sub>B</sub> = <span class="frac"><span class="num">0.20</span><span class="den">0.775</span></span> = 0.258<br>
+    β = <span class="frac"><span class="num">k<sub>A</sub></span><span class="den">k<sub>B</sub></span></span> = <span class="frac"><span class="num">1</span><span class="den">0.258</span></span> = 3.88
+  </div>
+  <div class="ok"><b>✓ 答：</b>β ≈ 3.88（约 3.9），大于 1 → 溶剂 S 能把 A 从 B 里「挑」出来，萃取可行。</div>
+  <div class="tip"><b>怎么理解 β：</b>β &gt; 1 才有分离意义：S 对 A 的「偏好」是对 B 的 3.88 倍，A 被 S 拉走的程度远大于 B，萃取才划得来；若 β = 1，S 对 A、B 一视同仁，白忙。<b>注意 β 不是 k<sub>A</sub></b>：k<sub>A</sub> = 1 只说「A 在两层里浓度一样」，β = k<sub>A</sub> / k<sub>B</sub> 才回答「S 能不能把 A 从 B 里挑出来」。</div>
+
+  <div class="srcbox">
+    <div class="srchd"><span class="fid">ext-f4</span><span class="ft">分配系数 k<sub>A</sub>、k<sub>B</sub> 与选择性系数 β · 式(4-3)(4-4)</span></div>
+    <div class="srcrow">
+      <button type="button" class="th" data-img="IMG_9664" data-cap="教材 p.232 · 4.2.3 萃取剂的选择：式(4-4) β = (y_A/x_A)/(y_B/x_B)；式(4-4a) β = k_A·x_B/y_B；式(4-4b) β = k_A/k_B">
+        <span class="box"><img src="assets/thumbs/book/IMG_9664.webp" data-full="assets/book/IMG_9664.webp" data-k="IMG_9664" alt="教材 p.232 选择性系数"></span>
+        <span class="tc">教材 p.232<br>式(4-4)</span>
+      </button>
+      <button type="button" class="th" data-img="IMG_9663" data-cap="教材 p.230 · 4.2.2 分配系数：式(4-3) k_A = y_A / x_A">
+        <span class="box"><img src="assets/thumbs/book/IMG_9663.webp" data-full="assets/book/IMG_9663.webp" data-k="IMG_9663" alt="教材 p.230 式4-3"></span>
+        <span class="tc">教材 p.230<br>式(4-3) k<sub>A</sub></span>
+      </button>
+      <button type="button" class="th" data-img="p84" data-cap="课件 P84 · 手写：β = k_A / k_B = (y_A/x_A)/(y_B/x_B)">
+        <span class="box"><img src="assets/thumbs/pdf/p84.webp" data-full="assets/pdf/p84.webp" data-k="p84" alt="课件 P84 手写β"></span>
+        <span class="tc">课件 P84<br>手写 β 式</span>
+      </button>
+      <button type="button" class="th" data-img="p83" data-cap="课件 P83 · 杠杆规则解析法（和点、差点）">
+        <span class="box"><img src="assets/thumbs/pdf/p83.webp" data-full="assets/pdf/p83.webp" data-k="p83" alt="课件 P83"></span>
+        <span class="tc">课件 P83<br>杠杆解析法</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 分问 4 ============ -->
+<section class="qcard" id="q4">
+  <h2><span class="no">4</span><span class="tt">萃取液中 A 的浓度 y<sub>A</sub>′</span><span class="ans">y<sub>A</sub>′ ≈ 33.3%</span></h2>
+  <div class="step"><span class="k">1</span><div class="t"><b>先把两个词分清。</b><br>
+    · <b>萃取相 E</b>（130.4 kg）：还带着 70% 溶剂 S 的「湿相」——y<sub>A</sub> = 0.10、y<sub>B</sub> = 0.20、y<sub>S</sub> = 0.70；<br>
+    · <b>萃取液 E′</b>：把 E 里的 S 蒸掉后剩下的 A+B 溶液 → 题目问的 y<sub>A</sub>′ 是<b>它</b>里面 A 的浓度。</div></div>
+  <div class="step"><span class="k">2</span><div class="t"><b>脱溶剂公式：</b>去掉 S 之后总质量只剩 A + B，A 的占比就是：</div></div>
+  <div class="formula">y<sub>A</sub>′ = <span class="frac"><span class="num">y<sub>A</sub></span><span class="den">y<sub>A</sub> + y<sub>B</sub></span></span> = <span class="frac"><span class="num">0.10</span><span class="den">0.10 + 0.20</span></span> = 0.333</div>
+  <div class="step"><span class="k">3</span><div class="t"><b>用质量复核。</b>E 中 A = 130.4 × 0.10 = 13.04 kg；E 中 B = 130.4 × 0.20 = 26.09 kg → y<sub>A</sub>′ = 13.04 / (13.04 + 26.09) = 0.333 ✓</div></div>
+  <div class="step"><span class="k">4</span><div class="t"><b>图解校验（图 3）：</b>连 S–E 并延长，交左轴（AB 边）于 E′，读 E′ 的 A 读数 ≈ 33%（原图 E′ 画在 35% 附近，读图略偏大 1~2%）。</div></div>
+  <div class="ok"><b>✓ 答：</b>y<sub>A</sub>′ = 0.333，即萃取液中 A 占 <b>33.3%</b>（质量分数）。</div>
+  <div class="tip"><b>别把 y<sub>A</sub> = 10% 当答案！</b>10% 是「萃取相」里 A 的浓度——那时还有 70% 的 S 在稀释它；把 S 蒸掉后，浓度立刻升到 33.3%。</div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 360 388" role="img" aria-label="脱溶剂图解"><line class="ax" x1="44.0" y1="40.0" x2="44.0" y2="340.0"/><line class="ax" x1="44.0" y1="340.0" x2="344.0" y2="340.0"/><line class="hy" x1="44.0" y1="40.0" x2="344.0" y2="340.0"/><text class="tk" x="41.0" y="283.0" text-anchor="end">20</text><text class="tk" x="104.0" y="352.0" text-anchor="middle">20</text><text class="tk" x="41.0" y="223.0" text-anchor="end">40</text><text class="tk" x="164.0" y="352.0" text-anchor="middle">40</text><text class="tk" x="41.0" y="163.0" text-anchor="end">60</text><text class="tk" x="224.0" y="352.0" text-anchor="middle">60</text><text class="tk" x="41.0" y="103.0" text-anchor="end">80</text><text class="tk" x="284.0" y="352.0" text-anchor="middle">80</text><text class="vl" x="38.0" y="46.0" text-anchor="end">A</text><text class="vl" x="38.0" y="356.0" text-anchor="end">B</text><text class="vl" x="352.0" y="356.0" text-anchor="middle">S</text><path class="dome" d="M80.6,340.0 C80.6,338.5 80.9,334.0 80.9,331.0 C81.0,328.0 80.9,325.0 80.9,322.0 C81.0,319.0 81.1,316.0 81.2,313.0 C81.3,310.0 81.3,306.5 81.5,304.0 C81.7,301.5 82.2,300.0 82.4,298.0 C82.7,296.0 82.8,294.0 83.0,292.0 C83.2,290.0 83.7,288.0 83.9,286.0 C84.2,284.0 84.2,282.0 84.5,280.0 C84.8,278.0 85.1,276.0 85.4,274.0 C85.7,272.0 86.0,269.5 86.3,268.0 C86.6,266.5 86.8,266.2 87.2,265.0 C87.6,263.8 88.0,262.0 88.4,260.5 C88.8,259.0 88.9,258.2 89.6,256.0 C90.3,253.8 91.6,249.5 92.6,247.0 C93.5,244.5 94.5,242.5 95.3,241.0 C96.2,239.5 96.9,239.0 97.7,238.0 C98.5,237.0 99.2,236.0 100.1,235.0 C101.0,234.0 101.7,233.0 103.1,232.0 C104.5,231.0 106.8,230.0 108.5,229.0 C110.2,228.0 111.4,226.9 113.0,226.0 C114.6,225.1 116.3,224.3 118.1,223.6 C119.8,222.9 121.2,222.4 123.5,221.8 C125.8,221.2 128.9,220.1 132.2,220.3 C135.4,220.5 139.4,222.1 143.0,223.0 C146.6,223.9 150.7,225.0 153.5,226.0 C156.3,227.0 157.9,228.0 160.1,229.0 C162.4,230.0 164.6,231.0 167.0,232.0 C169.4,233.0 172.4,234.0 174.5,235.0 C176.6,236.0 178.0,237.0 179.6,238.0 C181.3,239.0 182.9,240.0 184.4,241.0 C185.9,242.0 187.4,243.0 188.6,244.0 C189.9,245.0 190.8,246.0 191.9,247.0 C193.0,248.0 194.0,249.0 195.2,250.0 C196.4,251.0 198.0,252.0 199.1,253.0 C200.3,254.0 201.1,255.0 202.1,256.0 C203.2,257.0 204.3,258.0 205.4,259.0 C206.5,260.0 207.6,261.0 208.7,262.0 C209.8,263.0 210.7,264.0 211.7,265.0 C212.7,266.0 213.7,267.0 214.7,268.0 C215.7,269.0 216.6,270.0 217.7,271.0 C218.8,272.0 219.8,273.0 221.0,274.0 C222.2,275.0 223.4,276.0 224.6,277.0 C225.9,278.0 227.2,278.5 228.5,280.0 C229.8,281.5 230.6,284.0 232.1,286.0 C233.7,288.0 236.4,290.5 237.8,292.0 C239.1,293.5 239.3,294.0 240.2,295.0 C241.1,296.0 242.3,297.0 243.2,298.0 C244.1,299.0 244.8,300.0 245.6,301.0 C246.5,302.0 247.4,303.0 248.3,304.0 C249.2,305.0 250.2,306.0 251.0,307.0 C251.8,308.0 252.1,308.5 253.4,310.0 C254.6,311.5 257.2,314.5 258.5,316.0 C259.8,317.5 259.3,317.0 260.9,319.0 C262.4,321.0 266.2,326.0 267.8,328.0 C269.3,330.0 269.4,330.0 270.2,331.0 C271.0,332.0 271.6,332.5 272.6,334.0 C273.6,335.5 275.6,339.0 276.2,340.0"/><line class="tie" x1="81.5" y1="310.0" x2="253.4" y2="310.0" stroke-opacity=".45" stroke-width="1.6"/><polyline points="344.0,340.0 253.4,310.0 44.0,240.7" fill="none" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="4 3"/><polyline points="344.0,340.0 81.5,310.0 44.0,305.7" fill="none" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="3 3" opacity=".85"/><circle cx="344.0" cy="340.0" r="4" fill="#e08a1e" stroke="#fff" stroke-width="1.3"/><circle cx="81.5" cy="310.0" r="4" fill="#0284c7" stroke="#fff" stroke-width="1.3"/><circle cx="253.4" cy="310.0" r="4" fill="#16a34a" stroke="#fff" stroke-width="1.3"/><circle cx="44.0" cy="240.7" r="4.2" fill="#16a34a" stroke="#fff" stroke-width="1.3"/><text class="pl" x="38.0" y="244.7" text-anchor="end" fill="#15803d">E′</text><text x="52.0" y="234.7" font-size="9" font-weight="700" fill="#15803d">y<tspan font-size="6.5" dy="2">A</tspan><tspan dy="-2">′ ≈ 33%</tspan></text><circle cx="44.0" cy="305.7" r="3.4" fill="#0284c7" stroke="#fff" stroke-width="1.2"/><text class="pl" x="38.0" y="309.7" text-anchor="end" fill="#0369a1">R′</text><text class="pl" x="253.4" y="299.0" text-anchor="middle" fill="#15803d">E</text><text class="pl" x="71.5" y="328.0" text-anchor="middle" fill="#0369a1">R</text></svg>
+    <figcaption class="cap">图 3 · 脱溶剂：沿 S–E 延长交 AB 轴于 E′，E′ 的 A 读数就是 y<sub>A</sub>′；同样 S–R 延长得 R′</figcaption>
+  </figure>
+
+  <div class="srcbox">
+    <div class="srchd"><span class="fid">ext-f1</span><span class="ft">三角形相图组成约束 + 脱溶剂组成 y<sub>A</sub>′ = y<sub>A</sub>/(y<sub>A</sub>+y<sub>B</sub>)</span></div>
+    <div class="srcrow">
+      <button type="button" class="th" data-img="IMG_9660" data-cap="教材 p.227 · 4.2.1 三角形相图：三个顶点、三条边、三角形内 M 点的组成读法">
+        <span class="box"><img src="assets/thumbs/book/IMG_9660.webp" data-full="assets/book/IMG_9660.webp" data-k="IMG_9660" alt="教材 p.227 三角形相图"></span>
+        <span class="tc">教材 p.227<br>三角形相图</span>
+      </button>
+      <button type="button" class="th" data-img="IMG_9661" data-cap="教材 p.228 · 溶解度曲线与两相区；联结线（图4-3）">
+        <span class="box"><img src="assets/thumbs/book/IMG_9661.webp" data-full="assets/book/IMG_9661.webp" data-k="IMG_9661" alt="教材 p.228 溶解度曲线"></span>
+        <span class="tc">教材 p.228<br>溶解度曲线</span>
+      </button>
+      <button type="button" class="th" data-img="p80" data-cap="课件 P80 · 三角形相图组成表示；双结点溶解度曲线和联结线">
+        <span class="box"><img src="assets/thumbs/pdf/p80.webp" data-full="assets/pdf/p80.webp" data-k="p80" alt="课件 P80"></span>
+        <span class="tc">课件 P80<br>三角形相图</span>
+      </button>
+      <button type="button" class="th" data-img="p82" data-cap="课件 P82 · 延长 SE 交 AB 轴于 E′；延长 SR 交 AB 轴于 R′（脱溶剂）">
+        <span class="box"><img src="assets/thumbs/pdf/p82.webp" data-full="assets/pdf/p82.webp" data-k="p82" alt="课件 P82 E′"></span>
+        <span class="tc">课件 P82<br>延长 SE 得 E′</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 汇总 ============ -->
+<section class="card" id="s-hui">
+  <h2><span class="no">汇</span>汇总：答案 + 能容忍的读图误差</h2>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th style="width:8%">问</th><th style="width:36%">结果</th><th>读图误差下的合理范围</th></tr>
+    <tr><td class="c">1</td><td><b>S = 100 kg</b></td><td>精确（与读图无关）</td></tr>
+    <tr><td class="c">2</td><td><b>E ≈ 130.4 kg</b>；R ≈ 69.6 kg</td><td>E：128 ~ 132 kg</td></tr>
+    <tr><td class="c">3</td><td><b>β ≈ 3.88</b></td><td>β：3.7 ~ 4.0</td></tr>
+    <tr><td class="c">4</td><td><b>y<sub>A</sub>′ ≈ 0.333</b>（33.3%）</td><td>32% ~ 34%</td></tr>
+  </table></div>
+  <p class="note">为什么第 (2) 问有两种算法却同一个答案：杠杆规则 E/R = MR/ME 和解析法（A、B 衡算）本质是同一组物料衡算，只要 R、E 的组成读得一样，结果必然一样。</p>
+</section>
+
+<!-- ============ 坑 ============ -->
+<section class="card" id="s-keng">
+  <h2><span class="no">坑</span>易错点：考场最容易丢分的地方</h2>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th style="width:5%">#</th><th style="width:25%">易错</th><th style="width:32%">错在哪</th><th>正确做法</th></tr>
+    <tr><td class="c">1</td><td>第 (4) 问答 10%</td><td>把萃取相浓度 y<sub>A</sub> 当成萃取液浓度 y<sub>A</sub>′</td><td>y<sub>A</sub>′ = y<sub>A</sub> / (y<sub>A</sub> + y<sub>B</sub>) = 33.3%</td></tr>
+    <tr><td class="c">2</td><td>β 直接写 k<sub>A</sub> = 1</td><td>以为 k<sub>A</sub> = 1 就是没选择性</td><td>β = k<sub>A</sub> / k<sub>B</sub> = 3.88</td></tr>
+    <tr><td class="c">3</td><td>杠杆比倒过来</td><td>写成 E / R = ME / MR</td><td>E / R = MR / ME → E = 130.4 kg</td></tr>
+    <tr><td class="c">4</td><td>x<sub>B</sub> = 1 − 0.10 = 0.90</td><td>忘了再减 x<sub>S</sub></td><td>x<sub>B</sub> = 1 − 0.10 − 0.125 = 0.775</td></tr>
+    <tr><td class="c">5</td><td>把 M 当 R、E 的中点</td><td>写 E = R = 100 kg</td><td>M 是 F–S 中点；E、R 按 MR / ME 分</td></tr>
+    <tr><td class="c">6</td><td>把质量%当摩尔%</td><td>去换算摩尔分数</td><td>题给质量百分数，全程 kg 直接算</td></tr>
+  </table></div>
+</section>
+
+<!-- ============ 公式出处一览 ============ -->
+<section class="card" id="s-src">
+  <h2><span class="no">源</span>站内公式 → 出处原图一览</h2>
+  <p class="lead">本页 4 个公式全部取自复习站「必考核心」，每个公式的原图出处（教材页 / 课件页）都已内嵌在上面对应的卡片里，点缩略图即可看整页。汇总如下：</p>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th style="width:14%">站内编号</th><th style="width:34%">公式</th><th style="width:26%">教材</th><th>课件</th></tr>
+    <tr><td style="white-space:nowrap"><b>ext-f1</b></td><td>脱溶剂 y<sub>A</sub>′ = y<sub>A</sub> / (y<sub>A</sub> + y<sub>B</sub>)</td><td>p.227、p.228</td><td>P80、P82</td></tr>
+    <tr><td style="white-space:nowrap"><b>ext-f2</b></td><td>式(4-1) E/R = MR/ME；式(4-2) MF/MS = S/F</td><td>p.230</td><td>P82、P83</td></tr>
+    <tr><td style="white-space:nowrap"><b>ext-f3</b></td><td>解析法：F x<sub>F</sub> = E y<sub>A</sub> + R x<sub>A</sub>；F(1−x<sub>F</sub>) = E y<sub>B</sub> + R x<sub>B</sub></td><td>p.230</td><td>P84</td></tr>
+    <tr><td style="white-space:nowrap"><b>ext-f4</b></td><td>式(4-3) k<sub>A</sub> = y<sub>A</sub>/x<sub>A</sub>；式(4-4) β = k<sub>A</sub>/k<sub>B</sub></td><td>p.230、p.232</td><td>P83、P84</td></tr>
+  </table></div>
+</section>
+
+<footer class="foot">
+  <p><b>公式口径：</b>全部按《化工原理（下册）》第 3 版 · 期末复习工作台「必考核心」—— 式(4-1) E/R = MR/ME、式(4-2) MF/MS = S/F、式(4-3) k<sub>A</sub> = y<sub>A</sub>/x<sub>A</sub>、式(4-4) β = k<sub>A</sub>/k<sub>B</sub>。</p>
+  <p><b>原图出处：</b>教材 p.227 / 228 / 230 / 232，课件 P80 / 82 / 83 / 84（均为复习站所拍原图，本页已内嵌，点缩略图看整页并放大）。</p>
+  <p><b>说明：</b>官方答案截图只给到第 (1) 问（S = 100 kg）；第 (2)~(4) 问是按原题相图读数后的复算，读图误差范围已写在「汇总」里。</p>
+  <p><b>站内出处：</b><a href="https://dook683a.github.io/huagong-yuanli-fpokn2/" target="_blank" rel="noopener">化工原理 · 期末复习工作台</a></p>
+</footer>
+
+</div>
+
+<div id="lb" aria-hidden="true">
+  <div class="lbtop"><span>原图出处 · 整页大图（点图片或空白处关闭）</span><button type="button" class="lbx" id="lb-x" aria-label="关闭">✕</button></div>
+  <img id="lb-img" alt="出处原图">
+  <div class="lbcap" id="lb-cap"></div>
+</div>
+
+<script>
+var IMG = null;
+(function () {
+  var lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
+  function open(src, cap) { lbImg.src = src; lbCap.textContent = cap || ''; lb.classList.add('on'); document.body.style.overflow = 'hidden'; }
+  function close() { lb.classList.remove('on'); lbImg.removeAttribute('src'); document.body.style.overflow = ''; }
+  document.querySelectorAll('.th').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var im = b.querySelector('img');
+      var fk = im.getAttribute('data-fk');
+      var src = im.getAttribute('data-full') || (fk && IMG && IMG[fk]) || im.getAttribute('src');
+      open(src, b.getAttribute('data-cap'));
+    });
+  });
+  document.getElementById('lb-x').addEventListener('click', close);
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target === lbImg) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+</body>
+</html>
